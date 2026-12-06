@@ -11,7 +11,7 @@ Every `.md` file change in your memory folders:
 - `main/` — identity, profile, session updates
 - `reminders/` — new and completed reminders
 - `decisions/` — new decision entries
-- `diary/` — diary saves
+- `daily-diary/` — diary saves
 - `plans/` — plan creation and step completions
 - `projects/` — project touches and notes
 - `post-mortems/` — new post-mortems

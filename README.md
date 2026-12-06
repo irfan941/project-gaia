@@ -26,7 +26,7 @@ Works with Claude, ChatGPT, Gemini, or any AI that supports custom instructions 
 - **Any AI** — Claude, ChatGPT, Gemini, or any AI with custom instructions
 - **Session Briefing** — Auto-delivers context at session start (projects, reminders, diary)
 - **Skill Plugins** — Custom AI behaviors that auto-trigger on keywords
-- **Auto-Archive** — Diary files auto-archive at 1000 lines
+- **Auto-Archive** — Diary pages auto-archive by month
 - **Git Backup** — Optional auto-commit watches memory and commits every change
 - **Zero Cost** — No API fees for the memory system itself
 
@@ -40,12 +40,12 @@ Works with Claude, ChatGPT, Gemini, or any AI that supports custom instructions 
 ```
 master-memory.md
 main/identity-core.md
-main/user-profile.md
+main/relationship-memory.md
 main/current-session.md
 ```
 
 ### 2. Fill in your profile
-Open `main/user-profile.md` — replace all `[PLACEHOLDERS]` with your real info.
+Open `main/relationship-memory.md` — replace all `[PLACEHOLDERS]` with your real info.
 
 ### 3. Load into your AI
 Paste `master-memory.md` into your system prompt, or attach the files to your AI.
@@ -64,7 +64,7 @@ gaia/
 ├── master-memory.md          # Entry point — load this first
 ├── main/
 │   ├── identity-core.md      # AI personality and rules template
-│   ├── user-profile.md       # Your profile, projects, preferences
+│   ├── relationship-memory.md  # Your profile, projects, preferences
 │   └── current-session.md    # Session RAM — resets each conversation
 ├── Feature/                  # Optional features — install what you need
 │   ├── Reminders/
@@ -92,7 +92,7 @@ Features are organized by use — install only what you need. Each feature is a 
 |---|---|---|
 | Reminders | Persistent cross-session to-dos with due dates | `"Load reminders"` |
 | Decision Log | Append-only record of decisions and reasoning | `"Load decision log"` |
-| Daily Diary | Session documentation with auto-archive at 1000 lines | `"Load diary"` |
+| Daily Diary | One diary page per day, auto-archived by month | `"Load diary"` |
 
 ### Tier 2 — Project & Work Management
 

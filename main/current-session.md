@@ -33,7 +33,7 @@
 - Update "Next Steps" as conversation evolves
 
 ### Session End
-- Save key learnings to `user-profile.md` or feature files
+- Save key learnings to `relationship-memory.md` or feature files
 - Write a brief recap above for next restart
 - Clear detailed working memory
 

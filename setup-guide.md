@@ -15,7 +15,7 @@ Copy these 4 files to your memory folder:
 ```
 master-memory.md
 main/identity-core.md
-main/user-profile.md
+main/relationship-memory.md
 main/current-session.md
 ```
 
@@ -25,7 +25,7 @@ These are the only files you need to get started.
 
 ## Step 2 — Fill In Your Profile
 
-Open `main/user-profile.md` and replace all `[PLACEHOLDERS]` with your real information:
+Open `main/relationship-memory.md` and replace all `[PLACEHOLDERS]` with your real information:
 
 - Your name
 - What you do
@@ -53,7 +53,7 @@ Replace `[AI_NAME]` throughout `master-memory.md` and `main/identity-core.md` wi
 Paste the contents of `master-memory.md` into your system prompt, or attach the files directly if your setup supports it.
 
 ### ChatGPT
-Upload `master-memory.md`, `main/identity-core.md`, and `main/user-profile.md` to a GPT's knowledge base.
+Upload `master-memory.md`, `main/identity-core.md`, and `main/relationship-memory.md` to a GPT's knowledge base.
 
 ### Any AI with Custom Instructions
 Copy the contents of `master-memory.md` into the custom instructions / system prompt field.

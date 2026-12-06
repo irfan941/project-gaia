@@ -55,7 +55,7 @@ The simplest way to auto-load Gaia in Claude Code:
 1. Create `CLAUDE.md` in your project root (or `~/.claude/CLAUDE.md` for global)
 2. Add:
 ```markdown
-Load Gaia memory: read master-memory.md, main/identity-core.md, main/user-profile.md.
+Load Gaia memory: read master-memory.md, main/identity-core.md, main/relationship-memory.md.
 ```
 3. Done — Gaia loads automatically every Claude Code session.
 

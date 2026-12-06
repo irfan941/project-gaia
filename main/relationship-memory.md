@@ -1,4 +1,4 @@
-# User Profile
+# Relationship Memory (User Profile)
 *Durable facts about you — Gaia reads this every session*
 
 ## Basic

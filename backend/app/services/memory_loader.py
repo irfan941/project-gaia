@@ -2,7 +2,7 @@
 Loads canonical markdown memory files into Gaia's system prompt.
 
 Always-loaded (injected every prompt):
-  memory/core/*.md         — identity, user-profile, rules
+  memory/core/*.md         — identity, relationship-memory (or legacy user-profile), rules
   memory/reminders/open.md — open reminders (always surfaced)
 
 On-demand (loaded only when message matches skill triggers):
@@ -11,7 +11,7 @@ On-demand (loaded only when message matches skill triggers):
     <!-- triggers: keyword1, keyword2, ... -->
 
 Retrieved on-demand via pgvector:
-  memory/diary/, memory/decisions/, memory/plans/, memory/projects/
+  memory/daily-diary/, memory/decisions/, memory/plans/, memory/projects/
 """
 import os
 import re

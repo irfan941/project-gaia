@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 MEMORY_ROOT = Path(os.getenv("MEMORY_ROOT", "/memory"))
-DIARY_DIR    = MEMORY_ROOT / "diary"
+DIARY_DIR    = MEMORY_ROOT / "daily-diary"
 REMINDERS_OPEN = MEMORY_ROOT / "reminders" / "open.md"
 MANIFEST     = MEMORY_ROOT / "projects" / "_manifest.md"
 
@@ -22,7 +22,7 @@ MANIFEST     = MEMORY_ROOT / "projects" / "_manifest.md"
 def _last_diary_snippet() -> str:
     if not DIARY_DIR.exists():
         return ""
-    diaries = sorted(DIARY_DIR.glob("Daily-Diary-*.md"))
+    diaries = sorted((DIARY_DIR / "current").glob("????-??-??.md")) or sorted(DIARY_DIR.glob("Daily-Diary-*.md"))
     if not diaries:
         return ""
     content = diaries[-1].read_text(encoding="utf-8")

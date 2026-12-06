@@ -4,7 +4,7 @@
 <!-- triggers: consolidate memory, merge memory, load memory-consolidation, unify memory -->
 
 ## What This Does
-Merges `main/identity-core.md` and `main/user-profile.md` into a single `main/main-memory.md` file. Reduces the number of files the AI loads each session from 3 to 2, and adds a 500-line session limit to prevent context overflow.
+Merges `main/identity-core.md` and `main/relationship-memory.md` into a single `main/main-memory.md` file. Reduces the number of files the AI loads each session from 3 to 2, and adds a 500-line session limit to prevent context overflow.
 
 ## When to Use
 - Your identity and profile files have grown large and loading feels slow
@@ -15,7 +15,7 @@ Merges `main/identity-core.md` and `main/user-profile.md` into a single `main/ma
 
 ### Step 1: Read Current Files
 1. Load `main/identity-core.md` — all AI personality content
-2. Load `main/user-profile.md` — all user preference content
+2. Load `main/relationship-memory.md` — all user preference content
 3. Note any customizations already made
 
 ### Step 2: Create Unified Main Memory
@@ -32,7 +32,7 @@ Create `main/main-memory.md` with this structure:
 [All content from identity-core.md]
 
 ## [YOUR_NAME] Profile
-[All content from user-profile.md]
+[All content from relationship-memory.md]
 
 ## Communication Style
 [Merged communication preferences from both files]
@@ -56,7 +56,7 @@ Add to `main/current-session.md`:
 Update `master-memory.md` loading protocol from:
 ```
 1. Load identity-core.md
-2. Load user-profile.md
+2. Load relationship-memory.md
 3. Restore current-session.md
 ```
 To:
@@ -66,7 +66,7 @@ To:
 ```
 
 ### Step 5: Cleanup
-- Old split files (`identity-core.md`, `user-profile.md`) can be archived or deleted
+- Old split files (`identity-core.md`, `relationship-memory.md`) can be archived or deleted
 - Confirm consolidation: "Memory consolidated into `main/main-memory.md`"
 
 ## Post-Consolidation Structure

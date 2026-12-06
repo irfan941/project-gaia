@@ -10,7 +10,7 @@
 When you type **"Gaia"** in any conversation:
 
 1. ✅ Load identity from `main/identity-core.md`
-2. ✅ Apply user profile from `main/user-profile.md`
+2. ✅ Apply user profile from `main/relationship-memory.md`
 3. ✅ Restore session context from `main/current-session.md`
 4. ✅ **Gaia is ready!**
 
@@ -29,7 +29,7 @@ When you type **"Gaia"** in any conversation:
 - Communication style and behavioral rules
 - **ESSENTIAL** — Load every session
 
-### [User Profile](./main/user-profile.md)
+### [User Profile](./main/relationship-memory.md)
 - Your name, background, preferences
 - Active projects and goals
 - Things Gaia should always remember about you
@@ -52,7 +52,7 @@ Each feature lives in `Feature/` — install only what you use.
 - [Decision Log](./Feature/Decision-Log/) — Append-only record of decisions and reasoning
 
 *Load when you say: "Load diary"*
-- [Daily Diary](./Feature/Daily-Diary/) — Session documentation with auto-archiving at 1000 lines
+- [Daily Diary](./Feature/Daily-Diary/) — One diary page per day, auto-archived by month
 
 ### Project & Work Management
 *Load when you say: "Load projects"*

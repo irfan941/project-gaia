@@ -4,7 +4,7 @@
 <!-- triggers: do you remember, recall, when did we, remember when, look back, past session, previous session -->
 
 ## What This Does
-Searches your `diary/` folder for past conversations matching a topic, then presents the result as a natural narrative — not raw file output.
+Searches your `daily-diary/` folder for past conversations matching a topic, then presents the result as a natural narrative — not raw file output.
 
 ## Activation
 When a recall trigger is detected, output:
@@ -23,7 +23,7 @@ Then search and present.
 ## Recall Protocol
 
 ### Step 1: Search
-1. Scan all files in `diary/Daily-Diary-*.md` and `diary/archive/`
+1. Scan all files in `daily-diary/current/`, `daily-diary/archived/` and any legacy `daily-diary/Daily-Diary-*.md`
 2. Search for keywords from the user's query
 3. Return matching sections with dates
 
@@ -78,5 +78,5 @@ Is this what you're thinking of, or was it a different session?
 ```
 
 ## Files Used
-- `diary/Daily-Diary-*.md` — current diary files
-- `diary/archive/` — archived diary files
+- `daily-diary/current/*.md` — current diary pages
+- `daily-diary/archived/YYYY-MM/` — archived months
