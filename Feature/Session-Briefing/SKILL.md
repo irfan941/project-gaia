@@ -30,7 +30,7 @@ Fires automatically on session start, or on demand:
 - Show name + last active date (skip section if no manifest)
 
 ### Step 4: Diary Snippet
-- Read last dated section from `diary/Daily-Diary-[NNN].md`
+- Read last dated section from the newest file in `daily-diary/current/`
 - Show max 3 lines (skip if no diary exists)
 
 ### Step 5: Time Context

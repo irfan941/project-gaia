@@ -2,7 +2,8 @@
 Gaia — Nightly Diary Writer
 ----------------------------
 Reads today's conversations from Postgres and writes a diary entry to
-memory/diary/Daily-Diary-NNN.md. Auto-archives when the file hits 1000 lines.
+memory/daily-diary/current/YYYY-MM-DD.md. Pages from earlier months are archived to
+memory/daily-diary/archived/YYYY-MM/.
 
 Run manually:
     python -m scripts.nightly_diary
@@ -23,38 +24,27 @@ from app.models.conversation import Conversation, Message
 
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+psycopg://postgres:password@localhost:5433/gaia")
 MEMORY_ROOT = Path(os.getenv("MEMORY_ROOT", "/memory"))
-DIARY_DIR = MEMORY_ROOT / "diary"
-ARCHIVE_DIR = DIARY_DIR / "archive"
-MAX_LINES = 1000
+DIARY_DIR = MEMORY_ROOT / "daily-diary"
+CURRENT_DIR = DIARY_DIR / "current"
+ARCHIVE_DIR = DIARY_DIR / "archived"
 
 
 # ─── DIARY FILE MANAGEMENT ────────────────────────────────────────────────────
 
-def _current_diary() -> Path:
-    """Return the current active diary file, creating it if needed."""
-    DIARY_DIR.mkdir(parents=True, exist_ok=True)
-    existing = sorted(DIARY_DIR.glob("Daily-Diary-*.md"))
-    if not existing:
-        return DIARY_DIR / "Daily-Diary-001.md"
-    return existing[-1]
+def _diary_for(date: datetime.date) -> Path:
+    """Return the diary page for a date: daily-diary/current/YYYY-MM-DD.md."""
+    CURRENT_DIR.mkdir(parents=True, exist_ok=True)
+    return CURRENT_DIR / f"{date.isoformat()}.md"
 
 
-def _maybe_archive(diary: Path) -> Path:
-    """If diary exceeds MAX_LINES, archive it and return a new file path."""
-    if not diary.exists():
-        return diary
-    line_count = diary.read_text(encoding="utf-8").count("\n")
-    if line_count < MAX_LINES:
-        return diary
-
-    ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
-    archive_dest = ARCHIVE_DIR / diary.name
-    diary.rename(archive_dest)
-
-    # Next number
-    nums = re.findall(r"Daily-Diary-(\d+)", str(diary.name))
-    next_num = int(nums[0]) + 1 if nums else 1
-    return DIARY_DIR / f"Daily-Diary-{next_num:03d}.md"
+def _archive_old_months(today: datetime.date) -> None:
+    """Move pages from earlier months into daily-diary/archived/YYYY-MM/."""
+    for page in CURRENT_DIR.glob("????-??-??.md"):
+        month = page.stem[:7]
+        if month != today.strftime("%Y-%m"):
+            dest = ARCHIVE_DIR / month
+            dest.mkdir(parents=True, exist_ok=True)
+            page.rename(dest / page.name)
 
 
 # ─── DIARY ENTRY ──────────────────────────────────────────────────────────────
@@ -114,10 +104,12 @@ async def run(target_date: datetime.date | None = None):
 
     await engine.dispose()
 
-    diary = _current_diary()
-    diary = _maybe_archive(diary)
+    diary = _diary_for(date)
+    _archive_old_months(datetime.date.today())
     entry = _format_entry(date, conversations)
 
+    if not diary.exists():
+        entry = f"# Diary - {date.isoformat()}\n" + entry
     with diary.open("a", encoding="utf-8") as f:
         f.write(entry)
 

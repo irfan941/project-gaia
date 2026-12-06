@@ -10,7 +10,7 @@ Injects `TONE: [description]` at the start of every prompt. Your AI adapts its c
 - User-Prompt Hook installed (see `Feature/User-Prompt-Hook/`)
 
 ## Tone Registry
-Tones are stored in `main/user-profile.md` or a dedicated `tones.md` file:
+Tones are stored in `main/relationship-memory.md` or a dedicated `tones.md` file:
 
 ```markdown
 ## Tone Registry
@@ -44,7 +44,7 @@ The AI reads the tone tag and adjusts its response style accordingly.
 ```
 
 ## Default Tone
-Set your default in `main/user-profile.md`:
+Set your default in `main/relationship-memory.md`:
 ```markdown
 **Default Tone**: direct
 ```

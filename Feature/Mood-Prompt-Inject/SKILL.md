@@ -10,7 +10,7 @@ Injects `MOOD: [description]` at the start of every prompt. Your AI reads your c
 - User-Prompt Hook installed (see `Feature/User-Prompt-Hook/`)
 
 ## Mood Registry
-Stored in `main/user-profile.md` or `moods.md`:
+Stored in `main/relationship-memory.md` or `moods.md`:
 
 ```markdown
 ## Mood Registry

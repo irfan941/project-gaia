@@ -4,7 +4,7 @@
 <!-- triggers: diary, save diary, log today, what did we do, session summary -->
 
 ## What This Does
-Records what happened each session — what was discussed, decided, and accomplished. Auto-archives when file hits 1000 lines.
+Records what happened each session — what was discussed, decided, and accomplished. One file per day; older months auto-archive.
 
 ## Diary Entry Format
 ```markdown
@@ -33,15 +33,16 @@ Records what happened each session — what was discussed, decided, and accompli
 
 ### Saving a Session
 When the user says "save diary":
-1. Write a dated entry to `diary/Daily-Diary-[NNN].md`
+1. Write a dated entry to `daily-diary/current/YYYY-MM-DD.md` (append a new `## Session N` section if today's file exists)
 2. Include: summary of session, decisions made, progress, next steps
 3. Confirm: "Session saved to diary"
 
 ### Auto-Archive
-When `diary/Daily-Diary-[NNN].md` exceeds 1000 lines:
-1. Move to `diary/archive/Daily-Diary-[NNN].md`
-2. Start `diary/Daily-Diary-[NNN+1].md`
+When `daily-diary/current/` holds files from a previous month:
+1. Move them to `daily-diary/archived/YYYY-MM/`
+2. Leave the current month in `daily-diary/current/`
 
 ## Files
-- `diary/Daily-Diary-001.md` — current active diary
-- `diary/archive/` — archived diary files
+- `daily-diary/current/YYYY-MM-DD.md` — current diary pages (one per day)
+- `daily-diary/archived/YYYY-MM/` — archived months
+- Legacy `daily-diary/Daily-Diary-NNN.md` files are still read

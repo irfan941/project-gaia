@@ -39,7 +39,7 @@ def _time_context() -> str:
 def build_system_prompt(memories: list[UserMemory], context_docs: list[Document], last_message: str = "") -> str:
     core = load_core()
     identity = core.get("identity") or FALLBACK_IDENTITY
-    profile = core.get("user-profile", "")
+    profile = core.get("relationship-memory") or core.get("user-profile", "")
     rules = core.get("rules", "")
     reminders = load_open_reminders()
     skills = load_skills_for_message(last_message)
